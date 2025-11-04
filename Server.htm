@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Random Cat Image</h2>
+    <button onclick="getData()">Random Image</button>
+    <button onclick="showPrevious ()">Previous</button>
+    <br> <br>
+    <img id="cat" src="" alt="Image will appear here" width="400"
+        style="border-radius: 10px; box-shadow:0 0 10px #aaa;">
+    <script>
+        //  Bu avtomatlaşdırılmışdır
+        // let DATA =""
+        // fetch ("https://api.thecatapi.com/v1/images/search")
+        // .then((res) => res.json())
+        // .then((data)=> console.log(data))
+
+        // Bu manualdır
+        let history = [];
+        let index = -1;
+
+        async function getData() {
+            const res = await fetch("https://api.thecatapi.com/v1/images/search")
+            const data = await res.json();
+            const url = data[0].url;
+
+            history.push(url);
+            index = history.length - 1;
+
+            document.getElementById("cat").src = url;
+        }
+
+        function showPrevious() {
+            if (index > 0) {
+                index--;
+                document.getElementById("cat").src = history[index];
+            } else {
+                alert("No previous image!");
+            }
+        }
+
+    </script>
+</body>
+
+</html>
